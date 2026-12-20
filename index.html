@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MR BUG | Order Control</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#081526;color:#11253e;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+#entry{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 15% 70%,#113658,transparent 65%)}
+main{width:min(940px,100%);display:grid;grid-template-columns:47% 53%;background:white;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px #0005}
+aside{padding:44px;color:white;background:radial-gradient(circle at 55% 50%,#154975,transparent 65%),#0e2642;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px;font-size:19px}
+.logo{width:38px;height:38px;border-radius:12px;background:#baff68;color:#102941;display:grid;place-items:center;font-size:23px;letter-spacing:-2px;padding-right:2px}
+.art{width:100%;max-width:345px;align-self:center}
+h1,h2,p{margin:0}h2{font-size:32px;letter-spacing:-1px}aside p{color:#bfdaee;font-size:15px;margin-top:6px}
+form{padding:62px clamp(30px,5vw,70px);align-self:center}
+small{font-size:11px;letter-spacing:2px;font-weight:750;color:#25639b}
+h1{font-size:36px;line-height:1.2;letter-spacing:-1.3px;margin:10px 0 7px}
+form p{color:#526780;font-size:15px;margin-bottom:32px}
+label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}
+input,button{font:inherit}
+input{width:100%;border:1px solid #c7d3de;border-radius:11px;background:#f9fbfe;padding:14px;color:inherit}
+input:focus{outline:3px solid #bfe3ff;border-color:#2877bd}
+.pass{position:relative}#password{padding-right:78px}
+button{cursor:pointer;border:0;font-weight:650}
+#reveal{position:absolute;inset:4px 4px 4px auto;background:none;color:#205a90;font-size:14px;padding:0 14px}
+#error{font-size:14px;min-height:36px;color:#ae233a;padding-top:6px}
+.submit{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 20px;border-radius:11px;background:#baff68;color:#09203c}
+.submit:hover{background:#a2f749}.submit span{font-size:22px;line-height:1}
+@media(max-width:720px){main{grid-template-columns:1fr;max-width:460px}aside{padding:22px 28px;gap:0}aside .art,aside p{display:none}h2{font-size:15px;margin:5px 0 0 50px;font-weight:500;letter-spacing:0;color:#c6dff6}form{padding:30px 26px 38px}h1{font-size:30px}form p{margin-bottom:22px}}
+</style>
+</head>
+<body>
+<section id="entry">
+<main>
+<aside>
+<div class="brand"><span class="logo" aria-hidden="true">M</span>MR BUG</div>
+<svg class="art" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L40 22M40 0L0 22" stroke="#7ec7ff" opacity=".14"/></pattern>
+<linearGradient id="left" x2="1" y2="1"><stop stop-color="#59adff"/><stop offset="1" stop-color="#1952b4"/></linearGradient>
+</defs>
+<path fill="url(#grid)" d="M0 0H360V300H0Z"/>
+<path d="M16 180L180 267L334 184V131L285 105M66 98L24 121V62L87 29" stroke="#a5dbff" stroke-dasharray="5 6" stroke-width="2"/>
+<g fill="#baff68"><circle cx="16" cy="180" r="5"/><circle cx="87" cy="29" r="5"/><circle cx="334" cy="184" r="5"/></g>
+<path d="M60 183L180 120L300 183L180 247Z" fill="#081c40"/>
+<g stroke="#a3dcff" stroke-linejoin="round" stroke-width="1.5">
+<path d="M80 83L180 31L280 83L180 135Z" fill="#85d1ff"/>
+<path d="M80 83L180 135V235L80 183Z" fill="url(#left)"/>
+<path d="M180 135L280 83V183L180 235Z" fill="#19448b"/>
+</g>
+<path d="M120 62L140 52L240 104V143L220 153V114Z" fill="#baff68"/>
+<path d="M99 146L137 166V187L99 167Z" fill="#eef9ff"/>
+<path d="M104 154L132 169M104 160L119 168" stroke="#19448b" stroke-width="2"/>
+<circle cx="273" cy="201" r="34" fill="#baff68" stroke="#0e2642" stroke-width="6"/>
+<path d="M259 201L269 211L288 191" stroke="#0e2642" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div><h2>Order Control</h2><p>Track orders, invoices and deliveries.</p></div>
+</aside>
+<form id="login" method="post">
+<small>MR BUG &nbsp; / &nbsp; STAFF PORTAL</small>
+<h1>Welcome back</h1>
+<p>Sign in to your order dashboard.</p>
+<label for="user">User ID</label>
+<input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your user ID" required>
+<label for="password">Password</label>
+<div class="pass"><input type="password" id="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="reveal" aria-controls="password" aria-label="Show password">Show</button></div>
+<div id="error" role="alert"></div>
+<button type="submit" class="submit">Sign in <span aria-hidden="true">→</span></button>
+<noscript>Enable JavaScript to open the dashboard.</noscript>
+</form>
+</main>
+</section>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const form=byId('login'),user=byId('user'),password=byId('password'),reveal=byId('reveal'),error=byId('error');
+function showPassword(show){
+ password.type=show?'text':'password';
+ reveal.textContent=show?'Hide':'Show';
+ reveal.setAttribute('aria-label',reveal.textContent+' password');
+}
+reveal.onclick=()=>showPassword(password.type==='password');
+form.oninput=()=>{error.textContent=''};
+// This local check is only a convenience. Enforce access separately on the Google web app.
+form.onsubmit=event=>{
+ event.preventDefault();
+ if(user.value!=='Mr_Bug'||password.value!=='Dbug'){
+   error.textContent='Incorrect user ID or password. Try again.';
+   password.value='';password.focus();return;
+ }
+ form.reset();showPassword(false);error.textContent='';
+ window.location.replace('https://script.google.com/macros/s/AKfycbz2fcfnOBNJ0AbDq2K96_mfve-owjCf1weluuynYHDxTMqqYJHRFsZ-bgN7rAS8nJ8pdA/exec');
+};
+</script>
+</body>
+</html>
